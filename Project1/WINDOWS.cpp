@@ -8,6 +8,8 @@
 #include <cstdio>
 #include <iostream>
 
+#pragma comment(lib, "d2d1.lib")
+
 
 
 LRESULT CALLBACK WindowProc(HWND hwnd, UINT uMsg, WPARAM wParam, LPARAM lParam);
