@@ -8,14 +8,17 @@
 #include <cstdio>
 #include <iostream>
 
+#include "Direct2D.h"
 #pragma comment(lib, "d2d1.lib")
 
 
 class WidgetWindows {
 private:
 	HWND hwnd = nullptr; 
-	int x, y, width, height; 
+	int x, y, width, height;
+	Render renderer; 
 	
+	//Оброботчик 
 	LRESULT HandleMessage(UINT uMsg, WPARAM wParam, LPARAM lParam) {
 		switch (uMsg) {
 		case WM_DESTROY:
@@ -25,11 +28,11 @@ private:
 		}
 		case WM_PAINT:
 		{
-			PAINTSTRUCT ps; 
-			HDC hdc = BeginPaint(hwnd, &ps); 
-			FillRect(hdc, &ps.rcPaint, (HBRUSH)(COLOR_WINDOW + 1)); 
-			EndPaint(hwnd, &ps); 
-			return 0; 
+			renderer.Draw();
+
+			// Загуглить: "ValidateRect function winuser.h" — говорим Windows, что окно перерисовано и WM_PAINT можно закрыть
+			ValidateRect(hwnd, NULL);
+			return 0;
 		}
 		case WM_NCHITTEST:
 		{
@@ -85,6 +88,10 @@ public:
 			hInstance,
 			this
 		); 
+
+		if (this->hwnd) {
+			renderer.Init(this->hwnd);
+		}
 
 	}
 

@@ -22,4 +22,9 @@
       <Filter>Исходные файлы\Code</Filter>
     </ClCompile>
   </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="Direct2D.h">
+      <Filter>Исходные файлы\Code</Filter>
+    </ClInclude>
+  </ItemGroup>
 </Project>
